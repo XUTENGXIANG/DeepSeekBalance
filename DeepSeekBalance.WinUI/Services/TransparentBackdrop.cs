@@ -1,4 +1,5 @@
-using Windows.UI.Composition;
+using Microsoft.UI.Composition;
+using Compositor = Windows.UI.Composition.Compositor;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using Windows.UI;
