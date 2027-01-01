@@ -11,7 +11,7 @@
         CornerRadius="20"
         BorderThickness="1"
         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+        Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}"
         PointerPressed="PillBorder_PointerPressed"
         PointerMoved="PillBorder_PointerMoved"
         PointerReleased="PillBorder_PointerReleased"

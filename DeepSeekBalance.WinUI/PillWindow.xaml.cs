@@ -33,7 +33,9 @@ public sealed partial class PillWindow : Window
     {
         InitializeComponent();
 
-        SystemBackdrop = new DesktopAcrylicBackdrop();
+        // Transparent window; the acrylic lives on the pill Border so its
+        // rounded corners anti-alias instead of showing acrylic fringe.
+        SystemBackdrop = new Services.TransparentBackdrop();
         ExtendsContentIntoTitleBar = true;
 
         var appWindow = WindowHelper.GetAppWindow(this);
@@ -55,7 +57,6 @@ public sealed partial class PillWindow : Window
         exStyle |= NativeMethods.WS_EX_TOOLWINDOW | NativeMethods.WS_EX_NOACTIVATE;
         NativeMethods.SetWindowLongPtr(hwnd, NativeMethods.GWL_EXSTYLE, new IntPtr(exStyle));
 
-        WindowHelper.RoundCorners(this);
         ResizeToPill();
     }
 
