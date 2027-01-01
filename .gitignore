@@ -1,0 +1,20 @@
+# .NET / WinUI build output
+bin/
+obj/
+publish/
+*.user
+*.suo
+.vs/
+
+# legacy Win32 build artifacts
+*.obj
+*.pdb
+*.ilk
+
+# never commit secrets / local config
+key.dat
+config.ini
+
+# binaries are not pushed via snapshot; build from source
+*.exe
+*.ico

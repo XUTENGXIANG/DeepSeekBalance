@@ -1,0 +1,48 @@
+<Window
+    x:Class="DeepSeekBalance.PillWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="DeepSeek 余额">
+
+    <!-- Floating pill: acrylic window, hairline border, status dot + amount.
+         Drag to move, double-tap to refresh, right-click for the menu. -->
+    <Border
+        x:Name="PillBorder"
+        CornerRadius="20"
+        BorderThickness="1"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+        PointerPressed="PillBorder_PointerPressed"
+        PointerMoved="PillBorder_PointerMoved"
+        PointerReleased="PillBorder_PointerReleased"
+        DoubleTapped="PillBorder_DoubleTapped">
+        <Border.ContextFlyout>
+            <MenuFlyout>
+                <MenuFlyoutItem Text="立即刷新" Click="MenuRefresh_Click" />
+                <MenuFlyoutItem Text="设置…" Click="MenuSettings_Click" />
+                <MenuFlyoutSeparator />
+                <MenuFlyoutItem Text="打开 DeepSeek 平台" Click="MenuOpenPlatform_Click" />
+                <MenuFlyoutItem Text="退出" Click="MenuExit_Click" />
+            </MenuFlyout>
+        </Border.ContextFlyout>
+
+        <StackPanel
+            Orientation="Horizontal"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Spacing="8">
+            <Ellipse
+                x:Name="StatusDot"
+                Width="8"
+                Height="8"
+                VerticalAlignment="Center"
+                Fill="#FF4D6BFE" />
+            <TextBlock
+                x:Name="BalanceText"
+                Text="DS --"
+                FontSize="14"
+                FontWeight="SemiBold"
+                VerticalAlignment="Center" />
+        </StackPanel>
+    </Border>
+</Window>

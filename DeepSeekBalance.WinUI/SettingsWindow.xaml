@@ -1,0 +1,164 @@
+<Window
+    x:Class="DeepSeekBalance.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="DeepSeek 余额设置">
+
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Padding="28,24,28,28" Spacing="16" MaxWidth="560">
+
+                <!-- Header -->
+                <Grid>
+                    <StackPanel Spacing="2">
+                        <TextBlock Text="DeepSeek 余额" FontSize="28" FontWeight="SemiBold" />
+                        <TextBlock
+                            Text="任务栏常驻显示 API 余额"
+                            Style="{StaticResource CaptionTextStyle}"
+                            FontSize="13" />
+                    </StackPanel>
+                    <Border
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        CornerRadius="14"
+                        BorderThickness="1"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        Padding="12,5">
+                        <TextBlock x:Name="HeaderBalanceText" Text="DS --" FontWeight="SemiBold" />
+                    </Border>
+                </Grid>
+
+                <InfoBar
+                    x:Name="StatusInfoBar"
+                    IsOpen="False"
+                    IsClosable="True" />
+
+                <!-- API Key -->
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="API Key" Style="{StaticResource SectionTitleStyle}" />
+                        <PasswordBox
+                            x:Name="KeyPasswordBox"
+                            PlaceholderText="sk-…"
+                            PasswordRevealMode="Peek" />
+                        <TextBlock
+                            Text="只保存在本机，用 Windows DPAPI 加密存储，不明文落盘、不上传。Key 在 platform.deepseek.com → API Keys 创建。"
+                            Style="{StaticResource CaptionTextStyle}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Auto refresh -->
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="自动刷新" Style="{StaticResource SectionTitleStyle}" />
+                        <RadioButtons
+                            x:Name="IntervalPresetRadioButtons"
+                            MaxColumns="4"
+                            SelectionChanged="IntervalPreset_SelectionChanged">
+                            <RadioButton Content="30 秒" Tag="30" />
+                            <RadioButton Content="1 分钟" Tag="60" />
+                            <RadioButton Content="5 分钟" Tag="300" />
+                            <RadioButton Content="15 分钟" Tag="900" />
+                        </RadioButtons>
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <NumberBox
+                                x:Name="IntervalNumberBox"
+                                Grid.Column="0"
+                                Minimum="30"
+                                Maximum="3600"
+                                SmallChange="30"
+                                LargeChange="300"
+                                SpinButtonPlacementMode="Inline"
+                                ValueChanged="IntervalNumberBox_ValueChanged" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Text="秒（30–3600）"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource CaptionTextStyle}"
+                                FontSize="13" />
+                        </Grid>
+                        <TextBlock
+                            Text="自定义间隔：填 30 是 30 秒刷一次，300 是 5 分钟（默认），3600 是 60 分钟。保存后立即生效。"
+                            Style="{StaticResource CaptionTextStyle}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Low balance + toggles -->
+                <Border Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="14">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="低余额提醒" Style="{StaticResource SectionTitleStyle}" />
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Grid.Column="0"
+                                    Text="余额低于 ¥"
+                                    VerticalAlignment="Center" />
+                                <NumberBox
+                                    x:Name="ThresholdNumberBox"
+                                    Grid.Column="1"
+                                    Minimum="0"
+                                    Maximum="100000"
+                                    SmallChange="1"
+                                    LargeChange="10"
+                                    SpinButtonPlacementMode="Inline" />
+                            </Grid>
+                            <TextBlock
+                                Text="跌破阈值时药丸变橙色并弹一次通知，不会反复骚扰。"
+                                Style="{StaticResource CaptionTextStyle}" />
+                        </StackPanel>
+
+                        <Border
+                            Height="1"
+                            Background="{ThemeResource CardStrokeColorDefaultBrush}" />
+
+                        <ToggleSwitch
+                            x:Name="AutostartToggle"
+                            Header="开机自启"
+                            OnContent="开"
+                            OffContent="关" />
+                        <ToggleSwitch
+                            x:Name="ShowPillToggle"
+                            Header="显示任务栏药丸"
+                            OnContent="开"
+                            OffContent="关" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Actions -->
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <HyperlinkButton
+                        Grid.Column="0"
+                        Content="打开 DeepSeek 平台"
+                        Click="OpenPlatform_Click" />
+                    <Button
+                        Grid.Column="2"
+                        Content="取消"
+                        MinWidth="96"
+                        Click="Cancel_Click" />
+                    <Button
+                        Grid.Column="3"
+                        Content="保存"
+                        MinWidth="96"
+                        Style="{StaticResource AccentButtonStyle}"
+                        Click="Save_Click" />
+                </Grid>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
