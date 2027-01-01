@@ -41,6 +41,16 @@ public partial class App : Application
         UnhandledException += (_, e) =>
         {
             // A tray widget should never take the desktop down with it.
+            try
+            {
+                var dir = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                    "DeepSeekBalance");
+                Directory.CreateDirectory(dir);
+                File.AppendAllText(Path.Combine(dir, "crash.log"),
+                    $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {e.Exception}\n\n");
+            }
+            catch { }
             e.Handled = true;
         };
     }

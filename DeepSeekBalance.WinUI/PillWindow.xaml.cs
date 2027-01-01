@@ -56,6 +56,7 @@ public sealed partial class PillWindow : Window
         var exStyle = NativeMethods.GetWindowLongPtr(hwnd, NativeMethods.GWL_EXSTYLE).ToInt64();
         exStyle |= NativeMethods.WS_EX_TOOLWINDOW | NativeMethods.WS_EX_NOACTIVATE;
         NativeMethods.SetWindowLongPtr(hwnd, NativeMethods.GWL_EXSTYLE, new IntPtr(exStyle));
+        NativeMethods.EnablePerPixelAlpha(hwnd);
 
         ResizeToPill();
     }

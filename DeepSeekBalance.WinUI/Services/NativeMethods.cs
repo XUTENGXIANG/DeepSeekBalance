@@ -160,6 +160,36 @@ internal static class NativeMethods
     [DllImport("dwmapi.dll")]
     public static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
 
+    // ---- per-pixel alpha (transparent pill corners) ----
+    [StructLayout(LayoutKind.Sequential)]
+    public struct DWM_BLURBEHIND
+    {
+        public uint dwFlags;
+        public bool fEnable;
+        public IntPtr hRgnBlur;
+        public bool fTransitionOnMaximized;
+    }
+
+    [DllImport("dwmapi.dll")]
+    public static extern int DwmEnableBlurBehindWindow(IntPtr hwnd, ref DWM_BLURBEHIND blurBehind);
+
+    [DllImport("gdi32.dll")]
+    public static extern IntPtr CreateRectRgn(int x1, int y1, int x2, int y2);
+
+    /// <summary>Let DWM composite the window with per-pixel alpha so the
+    /// area outside the pill's rounded Border is truly transparent.</summary>
+    public static void EnablePerPixelAlpha(IntPtr hwnd)
+    {
+        var blur = new DWM_BLURBEHIND
+        {
+            dwFlags = 0x1 | 0x2, // DWM_BB_ENABLE | DWM_BB_BLURREGION
+            fEnable = true,
+            hRgnBlur = CreateRectRgn(-2, -2, -1, -1),
+            fTransitionOnMaximized = false,
+        };
+        DwmEnableBlurBehindWindow(hwnd, ref blur);
+    }
+
     // ---- DPAPI ----
     [StructLayout(LayoutKind.Sequential)]
     public struct DATA_BLOB
