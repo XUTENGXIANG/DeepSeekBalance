@@ -23,8 +23,8 @@ public sealed class TransparentBackdrop : SystemBackdrop
 
         // Windows.UI.Composition needs a system DispatcherQueue on this
         // thread; WinUI only creates its own (Microsoft.UI) queue.
-        if (Windows.System.DispatcherQueue.GetForCurrentThread() is null)
-            Windows.System.DispatcherQueueController.CreateOnCurrentThread();
+        Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread()
+            .EnsureSystemDispatcherQueue();
 
         _compositor ??= new Compositor();
         connectedTarget.SystemBackdrop = _compositor.CreateColorBrush(Color.FromArgb(0, 0, 0, 0));
