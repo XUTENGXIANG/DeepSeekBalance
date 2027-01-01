@@ -48,7 +48,8 @@ public partial class App : Application
                     "DeepSeekBalance");
                 Directory.CreateDirectory(dir);
                 File.AppendAllText(Path.Combine(dir, "crash.log"),
-                    $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} {e.Exception}\n\n");
+                    $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} HRESULT=0x{e.Exception.HResult:X8} " +
+                    $"Message={e.Exception.Message} Inner={e.Exception.InnerException}\n{e.Exception}\n\n");
             }
             catch { }
             e.Handled = true;
